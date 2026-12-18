@@ -1,0 +1,53 @@
+<!doctype html><html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#232019">
+<title>მართვა · ახალი სახის ესკიზები</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&family=Noto+Serif+Georgian:wght@700&display=swap">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#232019;color:#FAF6EC;font:15px/1.45 "Noto Sans Georgian",system-ui,sans-serif}
+header{padding:18px 16px 4px;max-width:1500px;margin:0 auto}
+h1{font:700 22px/1.25 "Noto Serif Georgian",serif;margin:0 0 6px;color:#EFB801}
+header p{margin:0;color:#CFC6B4;max-width:60ch}
+.bar{position:sticky;top:0;z-index:5;background:#232019;border-bottom:1px solid #3A3329;padding:10px 0 8px}
+.lbl{font-size:12px;color:#A89F8D;margin:0 16px 4px;letter-spacing:.02em}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;font:inherit;font-weight:600;color:#FAF6EC;background:#2C2820;border:1px solid #4A4234;border-radius:999px;padding:0 15px;min-height:44px;cursor:pointer;white-space:nowrap}
+.chips button[aria-pressed="true"]{background:#EFB801;border-color:#EFB801;color:#231D0B}
+.chips button:focus-visible{outline:2px solid #EFB801;outline-offset:2px}
+.inner{max-width:1500px;margin:0 auto}
+.row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 16px 30px;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:flex-start}
+.row::-webkit-scrollbar{display:none}
+figure{flex:none;margin:0;width:min(390px,calc(100vw - 44px));scroll-snap-align:center}
+figcaption{font-weight:700;font-size:16px;margin:0 2px 8px;color:#FAF6EC;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+figcaption span{font-weight:400;font-size:12.5px;color:#A89F8D}
+.ph{border-radius:18px;overflow:hidden;background:#F3EEE2;box-shadow:0 0 0 1px #4A4234;min-height:60vh}
+.ph img{display:block;width:100%;height:auto}
+footer{max-width:1500px;margin:0 auto;padding:0 16px 34px;color:#A89F8D;font-size:13px}
+@media (min-width:1100px){.row{scroll-snap-type:none;justify-content:flex-start}figure{width:calc((100% - 56px)/5);min-width:250px;max-width:390px}#vr-wrap{display:none}.ph{min-height:0}}
+</style></head><body>
+<header><h1>მართვა · ახალი სახის ესკიზები</h1><p>ერთი და იგივე გვერდი ოთხ ვარიანტად, გვერდით ახლანდელი. მონაცემები მოგონილია. ესკიზები ჯერ იხვეწება.</p></header>
+<div class="bar"><div class="inner">
+  <div class="lbl">გვერდი</div><div class="chips" id="sc" role="group" aria-label="გვერდი"></div>
+  <div id="vr-wrap"><div class="lbl">ვარიანტი · გადაფურცლე გვერდზე</div><div class="chips" id="vr" role="group" aria-label="ვარიანტი"></div></div>
+</div></div>
+<div class="inner"><div class="row" id="row"></div></div>
+<footer>kotejebi.ge · შიდა სამუშაო გვერდი</footer>
+<script>
+const V=[['now','ახლანდელი',''],['v1','1 · მშვიდი ფურცელი','1'],['v2','2 · თბილი ბარათები','2'],['v3','3 · სამშენებლო დაფა','3'],['v4','4 · დიდი და გასაგები','4']];
+const S=[['home','მთავარი'],['obj','ობიექტი'],['obj-day','დღის რეპორტი'],['obj-mat','მასალა'],['obj-money','ფინანსები'],['form-money','ახალი ჩანაწერი'],['bday','კვირა'],['bmat','მასალა · ყველა ობიექტი'],['bdebt','ფინანსები · ყველა ობიექტი'],['bhist','ბოლო ცვლილებები']];
+const VER='12181957';
+const sc=document.getElementById('sc'),vr=document.getElementById('vr'),row=document.getElementById('row');
+const h=decodeURIComponent(location.hash.slice(1)).split('/');let cur=S.some(s=>s[0]===h[0])?h[0]:'home',cv=V.some(v=>v[0]===h[1])?h[1]:'v1';
+sc.innerHTML=S.map(s=>'<button type="button" data-s="'+s[0]+'">'+s[1]+'</button>').join('');
+vr.innerHTML=V.map(v=>'<button type="button" data-v="'+v[0]+'">'+v[1]+'</button>').join('');
+row.innerHTML=V.map(v=>'<figure data-v="'+v[0]+'"><figcaption>'+v[1]+'</figcaption><div class="ph"><img alt="'+v[1]+'" decoding="async"></div></figure>').join('');
+function mark(){sc.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===cur));vr.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cv));try{history.replaceState(null,'','#'+cur+'/'+cv);}catch(e){}}
+function show(){row.querySelectorAll('figure').forEach(f=>{const im=f.querySelector('img');im.src='img/'+f.dataset.v+'/'+cur+'.jpg?'+VER;});mark();const b=sc.querySelector('[aria-pressed="true"]');if(b&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'center'});}
+function go(v,smooth){const f=row.querySelector('figure[data-v="'+v+'"]');if(f)row.scrollTo({left:f.offsetLeft-(row.clientWidth-f.clientWidth)/2,behavior:smooth?'smooth':'auto'});}
+sc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.s;show();window.scrollTo({top:0});});
+vr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cv=b.dataset.v;mark();go(cv,true);});
+let tm=null;row.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const mid=row.scrollLeft+row.clientWidth/2;let best=null,bd=1e9;row.querySelectorAll('figure').forEach(f=>{const d=Math.abs(f.offsetLeft+f.clientWidth/2-mid);if(d<bd){bd=d;best=f.dataset.v;}});if(best&&best!==cv){cv=best;mark();const b=vr.querySelector('[aria-pressed="true"]');if(b&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'center'});}},90);},{passive:true});
+window.addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1)).split('/'),s2=S.some(x=>x[0]===h[0])?h[0]:cur,v2=V.some(x=>x[0]===h[1])?h[1]:cv;if(s2!==cur){cur=s2;show();}if(v2!==cv){cv=v2;mark();go(cv,false);}});
+show();requestAnimationFrame(()=>go(cv,false));
+</script></body></html>
